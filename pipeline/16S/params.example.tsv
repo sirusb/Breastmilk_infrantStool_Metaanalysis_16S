@@ -1,0 +1,13 @@
+parameter	value
+prefix	study
+manifest	manifest.tsv
+metadata	metadata.tsv
+fastq_root	/path/to/fastq
+layout	PE
+denoiser	paired
+trim	false
+p_front_f	
+p_front_r	
+denoise	false
+finalize	false
+classifier	

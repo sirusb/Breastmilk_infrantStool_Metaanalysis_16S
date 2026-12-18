@@ -1,0 +1,13 @@
+parameter	value
+prefix	SRP065088
+manifest	../manifests/SRP065088.tsv
+metadata	../metadata/SRP065088.tsv
+fastq_root	/gpfs/projects/salkhodor_Lab/workspace/MDjekidel1/analysis/salkhodor_Lab/Metaanalysis/fastq
+layout	SE
+denoiser	single
+trim	true
+denoise	false
+finalize	false
+p_front_f	GTGYCAGCMGCCGCGGTAA
+p_trunc_len_f	145
+p_trim_left_f	5

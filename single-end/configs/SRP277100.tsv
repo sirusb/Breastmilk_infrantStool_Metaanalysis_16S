@@ -1,0 +1,13 @@
+parameter	value
+prefix	SRP277100
+manifest	../manifests/SRP277100.tsv
+metadata	../metadata/SRP277100.tsv
+fastq_root	/gpfs/projects/salkhodor_Lab/workspace/MDjekidel1/analysis/salkhodor_Lab/Metaanalysis/fastq
+layout	SE
+denoiser	single
+trim	true
+denoise	false
+finalize	false
+p_front_f	GTGCCAGCMGCCGCGGTAA
+p_trunc_len_f	145
+p_trim_left_f	5

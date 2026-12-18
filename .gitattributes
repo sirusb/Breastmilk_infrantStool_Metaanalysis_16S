@@ -1,0 +1,6 @@
+*.sh text eol=lf
+*.nf text eol=lf
+*.groovy text eol=lf
+*.qza binary
+*.tsv -text
+*.config -text

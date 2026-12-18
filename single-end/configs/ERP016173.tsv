@@ -1,0 +1,12 @@
+parameter	value
+prefix	ERP016173
+manifest	../manifests/ERP016173.tsv
+metadata	../metadata/ERP016173.tsv
+fastq_root	/gpfs/projects/salkhodor_Lab/workspace/MDjekidel1/analysis/salkhodor_Lab/Metaanalysis/fastq
+layout	SE
+denoiser	single
+trim	false
+denoise	false
+finalize	false
+p_trunc_len_f	0
+p_trim_left_f	0

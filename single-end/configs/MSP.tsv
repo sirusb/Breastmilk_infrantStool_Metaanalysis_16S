@@ -1,0 +1,13 @@
+parameter	value
+prefix	MSP
+manifest	../manifests/MSP.tsv
+metadata	../metadata/MSP.tsv
+fastq_root	/gpfs/projects/salkhodor_Lab/workspace/MDjekidel1/analysis/salkhodor_Lab/InfantMotherCrosstalk/SRA_Submission
+layout	SE
+denoiser	single
+trim	true
+denoise	false
+finalize	false
+p_front_f	AGAGTTTGATCMTGGCTCAG
+p_trunc_len_f	205
+p_trim_left_f	0

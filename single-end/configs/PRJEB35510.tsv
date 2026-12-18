@@ -1,0 +1,13 @@
+parameter	value
+prefix	PRJEB35510
+manifest	../manifests/PRJEB35510.tsv
+metadata	../metadata/PRJEB35510.tsv
+fastq_root	/gpfs/projects/salkhodor_Lab/workspace/MDjekidel1/analysis/salkhodor_Lab/Metaanalysis/fastq
+layout	SE
+denoiser	single
+trim	true
+denoise	false
+finalize	false
+p_front_f	GRRTTYGATYHTGGYTYAG
+p_trunc_len_f	280
+p_trim_left_f	0

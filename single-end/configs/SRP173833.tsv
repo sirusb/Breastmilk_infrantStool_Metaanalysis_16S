@@ -1,0 +1,13 @@
+parameter	value
+prefix	SRP173833
+manifest	../manifests/SRP173833.tsv
+metadata	../metadata/SRP173833.tsv
+fastq_root	/gpfs/projects/salkhodor_Lab/workspace/MDjekidel1/analysis/salkhodor_Lab/Metaanalysis/fastq
+layout	SE
+denoiser	single
+trim	true
+denoise	false
+finalize	false
+p_front_f	GTGCCAGCHGCYGCGGT
+p_trunc_len_f	200
+p_trim_left_f	140

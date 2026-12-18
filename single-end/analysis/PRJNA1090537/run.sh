@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Set NEXTFLOW_MODULE to an installed Nextflow module, or load it beforehand.
+nextflow_module=nextflow/v25.04.7
+nextflow_module="${NEXTFLOW_MODULE:-$nextflow_module}"
+
+if [[ -n "$nextflow_module" ]]; then
+    source /etc/profile.d/modules.sh
+    module load "$nextflow_module"
+fi
+
+if ! command -v nextflow >/dev/null 2>&1; then
+    echo 'Load Nextflow or set NEXTFLOW_MODULE to an installed module.' >&2
+    exit 1
+fi
+
+# Resolve inputs relative to this script so the project can be moved or uploaded.
+study=PRJNA1090537
+study_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+analysis_dir="$(dirname -- "$study_dir")"
+project_dir="$(dirname -- "$analysis_dir")"
+config_file="$project_dir/configs/"PRJNA1090537.tsv
+
+PIPELINE="$project_dir/../pipeline/16S/main.nf"
+scratch_root=/gpfs/scratch/mdjekidel1/Metaanalysis/single-end
+scratch_dir="$scratch_root/$study"
+fastq_root=/gpfs/projects/salkhodor_Lab/workspace/MDjekidel1/analysis/salkhodor_Lab/Metaanalysis/fastq
+taxonomy_classifier=/gpfs/projects/salkhodor_Lab/workspace/MDjekidel1/Resources/16S/Qiime2/silva-138-99-nb-classifier.qza
+
+mkdir -p "$scratch_dir/work" "$scratch_dir/tmp"
+
+export NXF_WORK="$scratch_dir/work"
+export NXF_TEMP="$scratch_dir/tmp"
+
+# Keep each study's Nextflow cache and logs together for resume.
+cd "$study_dir"
+
+# The pipeline appends the study prefix to outdir: analysis/<study>/.
+nextflow run "$PIPELINE" \
+    -c "$project_dir/hpc.config" \
+    -profile lsf \
+    --config "$config_file" \
+    --outdir "$analysis_dir" \
+    --fastq_root $fastq_root \
+    --denoise true  --finalize true \
+    --p_trunc_len_f 130 --p_trunc_len_r 130 \
+    --classifier $taxonomy_classifier \
+    -resume \
+    "$@"

@@ -1,0 +1,13 @@
+parameter	value
+prefix	PRJNA350740
+manifest	../manifests/PRJNA350740.tsv
+metadata	../metadata/PRJNA350740.tsv
+fastq_root	/gpfs/projects/salkhodor_Lab/workspace/MDjekidel1/analysis/salkhodor_Lab/Metaanalysis/fastq
+layout	SE
+denoiser	pyro
+trim	true
+denoise	true
+finalize	true
+p_front_f	AGRGTTTGATYMTGGCTCAG
+p_trunc_len_f	300
+p_trim_left_f	0

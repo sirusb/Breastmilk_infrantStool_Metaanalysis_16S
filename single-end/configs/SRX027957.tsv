@@ -1,0 +1,13 @@
+parameter	value
+prefix	SRX027957
+manifest	../manifests/SRX027957.tsv
+metadata	../metadata/SRX027957.tsv
+fastq_root	/gpfs/projects/salkhodor_Lab/workspace/MDjekidel1/analysis/salkhodor_Lab/Metaanalysis/fastq
+layout	SE
+denoiser	pyro
+trim	true
+p_front_f	AGAGTTTGATCCTGGCTCAG
+denoise	false
+finalize	false
+p_trunc_len_f	230
+p_trim_left_f	0
